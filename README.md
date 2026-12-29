@@ -1,121 +1,137 @@
-# Azure-Active-Directory-Helpdesk-Lab
-Active Directory home lab in Microsoft Azure with a Windows Server 2022 domain controller, a domain-joined Windows 11 Client, PowerShell user and group checks, and Help Desk tickets for a department transfer and a sign-in failure.
+# Active Directory Helpdesk Lab (Microsoft Azure)
 
+An enterprise-style Active Directory home lab built in **Microsoft Azure**, featuring a **Windows Server 2022 Domain Controller (`DC01`)**, a domain-joined **Windows 11 workstation (`Client01`)**, **PowerShell** user/group auditing, and simulated **Tier 1 / Tier 2 Help Desk tickets** for RDP sign-in troubleshooting and a department transfer.
 
+---
 
-<img width="1434" height="954" alt="Screenshot 2026-12-16 at 12 28 43 PM" src="https://github.com/user-attachments/assets/3de01a07-88d3-4217-bfb4-3b03cba55348" />
-Created the lab's virtual network 
+## Architecture & Technologies Used
+* **Cloud Infrastructure:** Microsoft Azure (Virtual Network, Network Security Groups, Static Private IPs, Managed Disks & Snapshots)
+* **Identity & Directory Services:** Windows Server 2022, Active Directory Domain Services (`Lab.local`), DNS, Organizational Units (OUs), Security Groups (`GRP-HR`, `GRP-Finance`, `GRP-IT`)
+* **Client Endpoint:** Windows 11 Pro (`Client01`)
+* **Administration & Automation:** PowerShell (`ActiveDirectory` module), Active Directory Users and Computers (ADUC), Remote Desktop Protocol (RDP)
 
+---
 
+## Phase 1: Azure Networking & Domain Controller (`DC01`) Setup
 
-<img width="1941" height="767" alt="Screenshot 2026-12-16 at 1 05 55 PM" src="https://github.com/user-attachments/assets/44fc319e-3fb7-46e6-92a6-73bef35ccb2b" />
-Deployed the DC01 server
+### 1. Virtual Network & Security Hardening
+Created an isolated Azure Virtual Network for the lab environment, deployed the Windows Server 2022 virtual machine (`DC01`), locked down inbound remote access via Network Security Group (NSG) rules to a single trusted source IP address, and assigned `DC01` a static private IP.
 
+**Created the lab's virtual network**
+<img width="1434" height="954" alt="Screenshot 2026-12-16 at 12 28 43 PM" src="https://github.com" />
 
+**Deployed the DC01 server**
+<img width="1941" height="767" alt="Screenshot 2026-12-16 at 1 05 55 PM" src="https://github.com" />
 
-<img width="3432" height="1792" alt="image" src="https://github.com/user-attachments/assets/9170c3a1-a496-4ec8-b16f-b87c64ca86ac" />
-Restricted remote access to one source address 
+**Restricted remote access to one source address**
+<img width="3432" height="1792" alt="image" src="https://github.com" />
 
+**Assigned DC01 a Static private address**
+<img width="3432" height="1792" alt="image" src="https://github.com" />
 
+---
 
-<img width="3432" height="1792" alt="image" src="https://github.com/user-attachments/assets/b7fdff5d-f81c-4b11-9d07-f9701c230d47" />
-Assigned DC01 a Static private address
+### 2. Dedicated AD Storage & Domain Promotion (`Lab.local`)
+Attached and initialized a dedicated data volume (`F:`) to isolate the Active Directory database (`NTDS`), log files, and `SYSVOL` from the OS drive, promoted `DC01` to a Domain Controller, updated VNet DNS settings to point to `DC01`, and captured clean disk snapshots as a baseline restore point.
 
+**Prepared a separate Active Directory data Volume (F:)**
+<img width="2878" height="1678" alt="image" src="https://github.com" />
 
+**Installed Active Directory Domain Services**
+<img width="2788" height="2214" alt="image" src="https://github.com" />
 
-<img width="2878" height="1678" alt="image" src="https://github.com/user-attachments/assets/2622cc5c-4703-415c-8094-b969eb84942a" />
-Prepared a separate Active Directory data Volume (F:)
+**Placed the Active Directory database, logs, and System Volume on F:**
+<img width="2788" height="2214" alt="image" src="https://github.com" />
 
+**Pointed the network's DNS to DC01**
+<img width="2788" height="2044" alt="image" src="https://github.com" />
 
+**Took clean disk snapshots as a post-setup restore point**
+<img width="2788" height="2044" alt="image" src="https://github.com" />
 
-<img width="2788" height="2214" alt="image" src="https://github.com/user-attachments/assets/aa73cec1-758b-4c69-90d7-3876e8f1748a" />
-Installed Active Directory Domain Services 
+---
 
+## Phase 2: Identity Provisioning & PowerShell Verification
 
+Designed a structured Organizational Unit (OU) hierarchy in `Lab.local` and validated bulk user provisioning (23 user accounts imported from CSV) alongside department security group memberships (`IT`: 8, `HR`: 7, `Finance`: 8) using PowerShell.
 
-<img width="2788" height="2214" alt="image" src="https://github.com/user-attachments/assets/a3b6fa91-5b92-4bcb-9789-2e7e16d3d68b" />
-Placed the Active Directory database, logs, and System Volume on F:
+**Built the Organizational Unit structure in Lab.local**
+<img width="3170" height="2042" alt="image" src="https://github.com" />
 
+**Verified that 23 user accounts exist with PowerShell, alongside a preview of the source CSV file**
+<img width="3216" height="2092" alt="image" src="https://github.com" />
 
+**Verified group membership: IT: 8 personnel, HR: 7 personnel, and Finance: 8 personnel**
+<img width="3216" height="2092" alt="image" src="https://github.com" />
 
-<img width="2788" height="2044" alt="image" src="https://github.com/user-attachments/assets/edf228d1-78b5-4f12-a077-bd820a29af0f" />
-Pointed the network's DNS to DC01
+---
 
+## Phase 3: Windows 11 Workstation (`Client01`) Deployment & Domain Join
 
+Deployed a Windows 11 test client (`Client01`), assigned it a static private IP, verified DNS resolution and LDAP connectivity (`TCP/389`) to `DC01`, joined the machine to `Lab.local`, and confirmed its computer object inside Active Directory.
 
-<img width="2788" height="2044" alt="image" src="https://github.com/user-attachments/assets/1ed1c218-cb51-4064-8edb-aa7fdb2dd6b3" />
-Took clean disk snapshots as a post-setup restore point 
+**Deployed the Client01 test machine**
+<img width="3216" height="1826" alt="image" src="https://github.com" />
 
+**Assigned Client01 a Static private address**
+<img width="3216" height="1934" alt="image" src="https://github.com" />
 
+**Confirmed that Client01 uses DC01 for DNS**
+<img width="3216" height="2088" alt="image" src="https://github.com" />
 
-<img width="3170" height="2042" alt="image" src="https://github.com/user-attachments/assets/04a8f53c-6965-4319-ab97-f18814a76331" />
-Built the Organizational Unit structure in Lab.local
+**Tested name lookup and Lightweight Directory Access Protocol on port 389, then joined Lab.local**
+<img width="3216" height="2088" alt="image" src="https://github.com" />
 
+**Verified that Client01 is in the lab's Computers container**
+<img width="3216" height="2088" alt="image" src="https://github.com" />
 
+---
 
-<img width="3216" height="2092" alt="image" src="https://github.com/user-attachments/assets/9dd28495-fa35-4af9-93aa-8f0b9344741d" />
-Verified that 23 user accounts exist with PowerShell, alongside a preview of the source CSV file 
+## Phase 4: Help Desk Ticket Simulations & Troubleshooting
 
+### Ticket #1: Remote Desktop Access & Sign-In Failure (`Error Code: 0x1207`)
+* **Issue:** Standard domain user `Lab\twilliams` was unable to sign into `Client01` via RDP.
+* **Root Cause:** 
+  1. Domain users lacked Remote Desktop login permissions on `Client01`.
+  2. The account had the *"User must change password at next logon"* flag enabled, which blocks Network Level Authentication (NLA) over RDP with **Error Code `0x1207`**.
+* **Resolution:** Granted domain users RDP access on `Client01`, cleared the initial password-change requirement in Active Directory, and verified a successful domain desktop login as `Lab\twilliams`.
 
+**Allowed domain users to connect via Remote Desktop Protocol**
+<img width="3216" height="2088" alt="image" src="https://github.com" />
 
-<img width="3216" height="2092" alt="image" src="https://github.com/user-attachments/assets/98e11424-0121-461c-9a7a-7cd043538091" />
-Verified group membership: IT: 8 personnel, HR: 7 personnel, and Finance: 8 personnel
+**Sign-In blocked by a required password change (Error Code: 0x1207)**
+<img width="3216" height="2088" alt="image" src="https://github.com" />
 
+**Cleared the requirement for user accessibility**
+<img width="3216" height="2132" alt="image" src="https://github.com" />
 
+**Verified domain sign-in as Lab\twilliams**
+<img width="2874" height="1688" alt="image" src="https://github.com" />
 
-<img width="3216" height="1826" alt="image" src="https://github.com/user-attachments/assets/ea6f326d-d898-4780-a285-b7507dd73ee2" />
-Deployed the Client01 test machine 
+---
 
+### Ticket #2: Employee Department Transfer (Grace Kim: HR → Finance)
+* **Request:** Transfer user **Grace Kim** from the Human Resources department to the Finance department, updating her Organizational Unit placement, user attributes, and security group permissions.
+* **Action Taken:** 
+  1. Verified Grace Kim's initial membership in `GRP-HR` and HR OU placement.
+  2. Used **PowerShell** to move her user object to the Finance OU, update her department attribute, remove her from `GRP-HR`, and add her to `GRP-Finance` (enforcing least-privilege role transition).
+  3. Audited group membership via PowerShell to confirm she was cleanly transitioned into `GRP-Finance`.
 
+**Move Grace Kim from the Human Resources department to the Finance department**
+<img width="1500" height="815" alt="Screenshot 2026-12-22 at 1 54 35 PM" src="https://github.com" />
 
-<img width="3216" height="1934" alt="image" src="https://github.com/user-attachments/assets/a2f46f34-5c06-4096-a895-3330ece26a57" />
-Assigned Client01 a Static private address 
+**Grace Kim's initial membership in GRP-HR**
+<img width="1500" height="925" alt="Screenshot 2026-12-22 at 2 11 38 PM" src="https://github.com" />
 
+**Use of PowerShell commands for the OU move, attribute update, and group reassignment**
+<img width="1500" height="925" alt="Screenshot 2026-12-22 at 2 18 06 PM" src="https://github.com" />
 
+**Verified Grace Kim's updated membership in GRP-Finance**
+<img width="1500" height="925" alt="Screenshot 2026-12-22 at 2 19 12 PM" src="https://github.com" />
 
-<img width="3216" height="2088" alt="image" src="https://github.com/user-attachments/assets/6427443a-5c99-4134-8e24-0cf4f7ca87e9" />
-Confirmed that Client01 uses DC01 for DNS
+---
 
-
-
-<img width="3216" height="2088" alt="image" src="https://github.com/user-attachments/assets/6b93d538-6661-4988-abc6-f96b63332131" />
-Tested name lookup and Lightweight Directory Access Protocol on port 389, then joined Lab.local
-
-
-
-<img width="3216" height="2088" alt="image" src="https://github.com/user-attachments/assets/53d473ce-4e45-491e-8bd6-4608486f7711" />
-Verified that Client01 is in the lab's Computers container 
-
-
-
-<img width="3216" height="2088" alt="image" src="https://github.com/user-attachments/assets/04c8152b-446c-4cbb-9389-0b496e4f1ef6" />
-Allowed domain users to connect via Remote Desktop Protocol 
-
-
-
-<img width="3216" height="2088" alt="image" src="https://github.com/user-attachments/assets/1cbdb476-b9ef-4ca3-a9c2-c199b8a81d6f" />
-Sign-In blocked by a required password change (Error Code: 0x1207)
-
-
-
-<img width="3216" height="2132" alt="image" src="https://github.com/user-attachments/assets/27cd24c0-f00f-4227-bef0-7db22868c2d7" />
-Cleared the requirement for user accessibility 
-
-
-
-<img width="2874" height="1688" alt="image" src="https://github.com/user-attachments/assets/cda19edb-e5e9-4d7c-9b40-0f38048eb94c" />
-Verified domain sign-in as Lab\twilliams
-
-Help Desk Ticket 2 
-
-<img width="1500" height="815" alt="Screenshot 2026-12-22 at 1 54 35 PM" src="https://github.com/user-attachments/assets/6bc5f232-1a11-4000-ae94-1d9cc706428c" />
-Move Grace Kim from the Human Resources department to the Finance department   
-
-<img width="1500" height="925" alt="Screenshot 2026-12-22 at 2 11 38 PM" src="https://github.com/user-attachments/assets/f3e0037f-f71a-4a75-98b4-50955fd4990a" />
-Grace Kim's membership in GRP-HR
-
-<img width="1500" height="925" alt="Screenshot 2026-12-22 at 2 18 06 PM" src="https://github.com/user-attachments/assets/2d8b8fa7-8e61-4265-8929-ecf5cf88e331" />
-Use of PowerShell Commands for the move and the new membership 
-
-<img width="1500" height="925" alt="Screenshot 2026-12-22 at 2 19 12 PM" src="https://github.com/user-attachments/assets/58ef995c-5ee2-403a-8b17-c22667a2b0de" />
-Grace Kim membership moved into GRP-Finance 
+## Key Skills Demonstrated
+* **Infrastructure & Identity Deployment:** Built an Active Directory forest (`Lab.local`) from scratch in Azure following best practices (separate `NTDS`/`SYSVOL` data volume, static IPs, custom VNet DNS, NSG restrictions, and VM disk snapshots).
+* **Identity Lifecycle & RBAC Management:** Executed employee department transfers using PowerShell (`Move-ADObject`, `Set-ADUser`, `Remove-ADGroupMember`, `Add-ADGroupMember`) to revoke old permissions and assign new department access.
+* **Endpoint & Authentication Troubleshooting:** Diagnosed DNS/LDAP (`TCP/389`) connectivity and resolved RDP NLA sign-in error `0x1207`.
