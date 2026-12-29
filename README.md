@@ -105,3 +105,17 @@ Cleared the requirement for user accessibility
 
 <img width="2874" height="1688" alt="image" src="https://github.com/user-attachments/assets/cda19edb-e5e9-4d7c-9b40-0f38048eb94c" />
 Verified domain sign-in as Lab\twilliams
+
+Help Desk Ticket 2 
+
+<img width="1500" height="815" alt="Screenshot 2026-12-22 at 1 54 35 PM" src="https://github.com/user-attachments/assets/6bc5f232-1a11-4000-ae94-1d9cc706428c" />
+Move Grace Kim from the Human Resources department to the Finance department   
+
+<img width="1500" height="925" alt="Screenshot 2026-12-22 at 2 11 38 PM" src="https://github.com/user-attachments/assets/f3e0037f-f71a-4a75-98b4-50955fd4990a" />
+Grace Kim's membership in GRP-HR
+
+<img width="1500" height="925" alt="Screenshot 2026-12-22 at 2 18 06 PM" src="https://github.com/user-attachments/assets/2d8b8fa7-8e61-4265-8929-ecf5cf88e331" />
+Use of PowerShell Commands for the move and the new membership 
+
+<img width="1500" height="925" alt="Screenshot 2026-12-22 at 2 19 12 PM" src="https://github.com/user-attachments/assets/58ef995c-5ee2-403a-8b17-c22667a2b0de" />
+Grace Kim membership moved into GRP-Finance 
