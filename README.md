@@ -24,7 +24,7 @@ Created an isolated Azure Virtual Network for the lab environment, deployed the 
 **Deployed the DC01 server**
 <img width="1941" height="767" alt="Screenshot 2026-12-16 at 1 05 55 PM" src="https://github.com/user-attachments/assets/0dc6dc2f-7cd9-488b-af2f-b4b856eb0017" />
 
-**Restricted remote access to one source address
+**Restricted remote access to one source address**
 <img width="1716" height="896" alt="Screenshot 2026-12-16 at 1 10 33 PM" src="https://github.com/user-attachments/assets/9ea54282-71de-41af-83ae-2393650cf898" />
 
 **Assigned DC01 a Static private address**
